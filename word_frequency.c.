@@ -1,0 +1,31 @@
+#include <stdio.h>
+#include <string.h>
+
+int countWordFrequency(char sentence[], char target[]) {
+    int count = 0;
+    const char delimiters[] = " \n\t.,!?;:";
+    char temp[1000];
+    strcpy(temp, sentence);
+
+    char *token = strtok(temp, delimiters);
+    while (token != NULL) {
+        if (strcmp(token, target) == 0) {
+            count++;
+        }
+        token = strtok(NULL, delimiters);
+    }
+    return count;
+}
+
+int main() {
+    char sentence[1000], word[100];
+    printf("Enter a sentence: ");
+    fgets(sentence, sizeof(sentence), stdin);
+    sentence[strcspn(sentence, "\n")] = '\0';
+
+    printf("Enter the word to count: ");
+    scanf("%s", word);
+
+    printf("The word '%s' appears %d time(s).\n", word, countWordFrequency(sentence, word));
+    return 0;
+}
